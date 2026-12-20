@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adnan Ali Khan portfolio</title>
-<meta name="claude:search" content="Portfolio personnel d'un ingénieur logiciel Full Stack : expertise backend, moteurs de recherche, IA et développement avec Claude Code, projets, parcours, compétences et contact. Page sombre bleu nuit avec un réseau de points animé, une fenêtre de recherche illustrée et une frise du parcours. Aussi : site CV, page personnelle de développeur.">
+<meta name="claude:search" content="Bilingual (English and French) portfolio of a Full Stack software engineer: backend, search engines, AI and Claude Code development, projects, career timeline, skills and contact. Dark navy page with an animated dot network, an illustrated search window and an EN/FR language switch. Also: developer CV site, personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -20,7 +20,7 @@ a{color:var(--sky)}
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{color:var(--mute);max-width:62ch;font-size:17px;margin:0 0 36px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px);border-color:var(--sky)}
 .btn.main{background:var(--sky);border-color:var(--sky);color:#04121f}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -32,21 +32,26 @@ a{color:var(--sky)}
 <style>
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--sky);z-index:60}
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
 .logo{font:800 19px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo b{color:var(--sky)}
 .links{display:flex;gap:6px;overflow-x:auto}
 .links a{flex:none;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
 .links a:hover,.links a.on{color:var(--ink);background:var(--bg2)}
-@media(max-width:720px){.links{display:none}}
+.lang-sw{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang-sw button{min-width:44px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang-sw button[aria-pressed=true]{background:var(--sky);color:#04121f}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:480px){#navcta{display:none}}
 </style>
 <div id="bar"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">Adnan<b>.</b>dev</a>
   <div class="links">
-    <a href="#expertise">Expertise</a><a href="#ia">IA</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+    <a href="#expertise" data-t="n1">Expertise</a><a href="#ia" data-t="n2">AI</a><a href="#projets" data-t="n3">Projects</a><a href="#parcours" data-t="n4">Journey</a><a href="#contact" data-t="n5">Contact</a>
   </div>
-  <a class="btn main" href="#contact" style="min-height:40px">Me contacter</a>
+  <div class="lang-sw" role="group" aria-label="Language"><button id="l-en" type="button" aria-pressed="true">EN</button><button id="l-fr" type="button" aria-pressed="false">FR</button></div>
+  <a class="btn main" id="navcta" href="#contact" style="min-height:40px" data-t="ncta">Contact me</a>
 </div></nav>
 
 <style>
@@ -62,7 +67,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:var(--mute);font-size:14px}
 .meta b{color:var(--ink);font-weight:600}
-/* search window */
 .win{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--sky) 10%,transparent);transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .4s;overflow:hidden}
 .win:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
 @media(max-width:900px){.win{transform:none}}
@@ -93,35 +97,35 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div>
-      <p class="hello">Bonjour, je suis</p>
+      <p class="hello" data-t="hello">Hi, I'm</p>
       <h1>Adnan Ali Khan</h1>
-      <p class="role" aria-label="Ingénieur logiciel Full Stack"><span id="type">Ingénieur logiciel Full Stack</span></p>
-      <p class="intro">Plus de 5 ans d'expérience au Conseil d'État. Je conçois et fais évoluer des plateformes en production, du backend au moteur de recherche, et je code au quotidien en binôme avec l'IA.</p>
+      <p class="role"><span id="type">Full Stack Software Engineer</span></p>
+      <p class="intro" data-t="intro">5+ years of experience at the Conseil d'État, France's supreme administrative court. I design and evolve production platforms, from backend to search engine, and I code every day paired with AI.</p>
       <div class="cta">
-        <a class="btn main" href="#projets">Voir mes projets</a>
+        <a class="btn main" href="#projets" data-t="cta1">See my projects</a>
         <a class="btn" href="https://www.linkedin.com/in/khan-adnan-ali" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Adnanali0742" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="meta"><span><b>Paris</b>, Île-de-France</span><span><b>Java · Python</b> · React · Next.js</span><span><b>Elasticsearch</b> · IA</span></div>
+      <div class="meta"><span><b>Paris</b>, France</span><span><b>Java · Python</b> · React · Next.js</span><span><b>Elasticsearch</b> · <span data-t="ai">AI</span></span></div>
     </div>
     <div>
-      <div class="win" id="win">
-        <div class="top"><i></i><i></i><i></i><small>moteur de recherche</small></div>
+      <div class="win">
+        <div class="top"><i></i><i></i><i></i><small data-t="wtitle">search engine</small></div>
         <div class="body">
           <div class="q">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <span class="t" id="query">décisions de justice</span>
+            <span class="t" id="query">court decisions</span>
           </div>
-          <div class="chips"><span class="chip on">Pertinence</span><span class="chip">Date</span><span class="chip">Juridiction</span><span class="chip">Matière</span></div>
+          <div class="chips"><span class="chip on" data-t="c1">Relevance</span><span class="chip" data-t="c2">Date</span><span class="chip" data-t="c3">Court</span><span class="chip" data-t="c4">Subject</span></div>
           <div>
-            <div class="res"><b></b><i class="s"></i><i class="x"></i><span><em>Pertinence élevée</em> · texte intégral</span></div>
-            <div class="res"><b style="width:58%"></b><i class="s"></i><i class="x"></i><span><em>Correspondance exacte</em> · métadonnées</span></div>
-            <div class="res"><b style="width:64%"></b><i class="s"></i><i class="x"></i><span><em>Suggestion</em> · recherche sémantique</span></div>
+            <div class="res"><b></b><i class="s"></i><i class="x"></i><span data-t="r1"><em>High relevance</em> · full text</span></div>
+            <div class="res"><b style="width:58%"></b><i class="s"></i><i class="x"></i><span data-t="r2"><em>Exact match</em> · metadata</span></div>
+            <div class="res"><b style="width:64%"></b><i class="s"></i><i class="x"></i><span data-t="r3"><em>Suggestion</em> · semantic search</span></div>
           </div>
-          <div class="stack-row"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>API REST</span><span>React</span></div>
+          <div class="stack-row"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>REST API</span><span>React</span></div>
         </div>
       </div>
-      <p class="note">Illustration du type de moteur de recherche que je développe.</p>
+      <p class="note" data-t="note">Illustration of the kind of search engine I build.</p>
     </div>
   </div>
 </header>
@@ -142,8 +146,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 </style>
 <section id="expertise" class="band">
   <div class="wrap">
-    <h2>Ce que je fais</h2>
-    <p class="lead">Quatre domaines où j'interviens de la conception à la mise en production.</p>
+    <h2 data-t="e_h">What I do</h2>
+    <p class="lead" data-t="e_l">Four areas I cover from design to production.</p>
     <div class="grid4" id="skills"></div>
   </div>
 </section>
@@ -172,13 +176,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 <section id="ia" class="band">
   <div class="wrap ia">
     <div>
-      <h2>Je code en binôme avec l'IA</h2>
-      <p class="lead">J'utilise Claude Code au quotidien, de façon structurée. Je garde la maîtrise de la conception et du code ; l'IA m'aide à livrer plus vite et avec plus de rigueur.</p>
+      <h2 data-t="i_h">I code paired with AI</h2>
+      <p class="lead" data-t="i_l">I use Claude Code every day, in a structured way. I stay in control of design and code; AI helps me ship faster and with more rigor.</p>
       <ul class="pts">
-        <li><span><b>Agents spécialisés</b> intégrés à la CI pour générer et exécuter les tests.</span></li>
-        <li><span><b>Skills</b> : des workflows réutilisables pour les tâches répétitives du projet.</span></li>
-        <li><span><b>Hooks</b> : des contrôles automatiques qui font respecter les conventions.</span></li>
-        <li><span><b>Sécurité et confidentialité</b> : chaque modification est relue et validée, et les données sensibles restent protégées.</span></li>
+        <li><span data-t="p1"><b>Specialized agents</b> in the CI pipeline that generate and run tests.</span></li>
+        <li><span data-t="p2"><b>Skills</b>: reusable workflows for the project's repetitive tasks.</span></li>
+        <li><span data-t="p3"><b>Hooks</b>: automatic checks that enforce the project's conventions.</span></li>
+        <li><span data-t="p4"><b>Security and confidentiality</b>: every change is reviewed and approved, and sensitive data stays protected.</span></li>
       </ul>
     </div>
     <div class="flow" id="flow"></div>
@@ -201,25 +205,26 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 </style>
 <section id="projets" class="band">
   <div class="wrap">
-    <h2>Projets</h2>
-    <p class="lead">Des plateformes réalisées au sein de l'équipe du Conseil d'État.</p>
-    <div class="proj" id="proj">
+    <h2 data-t="pr_h">Projects</h2>
+    <p class="lead" data-t="pr_l">Platforms built within the Conseil d'État team.</p>
+    <div class="proj">
       <article class="card big">
         <div>
-          <span class="kind">Projet phare · public</span>
-          <h3 style="font-size:clamp(24px,3vw,32px)">Moteur de recherche Open Data de la justice administrative</h3>
-          <p>Moteur de recherche public des décisions de la justice administrative, conçu et développé au sein de l'équipe, de la première version réalisée pendant mon stage jusqu'à la plateforme en production.</p>
-          <div class="tags"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>Python</span><span>Node.js</span><span>API REST</span><span>React / Next.js</span></div>
-          <a class="live" href="https://opendata.justice-administrative.fr/recherche" target="_blank" rel="noopener">Voir le site en ligne</a>
+          <span class="kind" data-t="b_k">Flagship project · public</span>
+          <h3 style="font-size:clamp(24px,3vw,32px)" data-t="b_h">Open Data search engine for French administrative justice</h3>
+          <p data-t="b_p">Public search engine for the decisions of French administrative courts, designed and built within the team, from the first version during my internship to the production platform.</p>
+          <div class="tags"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>Python</span><span>Node.js</span><span>REST API</span><span>React / Next.js</span></div>
+          <a class="live" href="https://opendata.justice-administrative.fr/recherche" target="_blank" rel="noopener" data-t="b_a">View the live site</a>
         </div>
-        <div class="arch" aria-label="Architecture simplifiée">
-          <div>Interface React / Next.js <small>utilisateurs</small></div>
+        <div class="arch">
+          <div><span data-t="a1">React / Next.js interface</span> <small data-t="a1s">users</small></div>
           <div class="ar">↓</div>
-          <div>API REST <small>Java · Python · Node.js</small></div>
+          <div><span data-t="a2">REST API</span> <small>Java · Python · Node.js</small></div>
           <div class="ar">↓</div>
-          <div>Elasticsearch <small>indexation et recherche</small></div>
+          <div>Elasticsearch <small data-t="a3s">indexing and search</small></div>
         </div>
       </article>
+      <div id="more" style="display:contents"></div>
     </div>
   </div>
 </section>
@@ -242,8 +247,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 </style>
 <section id="parcours" class="band">
   <div class="wrap">
-    <h2>Parcours</h2>
-    <div class="legend"><span>Expérience</span><span class="e">Formation</span></div>
+    <h2 data-t="t_h">Journey</h2>
+    <div class="legend"><span data-t="lg1">Experience</span><span class="e" data-t="lg2">Education</span></div>
     <div class="tl" id="tl"></div>
   </div>
 </section>
@@ -258,8 +263,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .pills span:hover{border-color:var(--sky);transform:translateY(-2px)}
 .lang{display:grid;gap:16px}
 .lang div{display:grid;gap:6px}
-.lang p{margin:0;display:flex;justify-content:space-between;font-weight:600}
-.lang p small{color:var(--mute);font-weight:500;font-size:14px}
+.lang p{margin:0;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.lang p small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}
 .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sky),color-mix(in srgb,var(--sky) 60%,#fff))}
 .cert{margin-top:24px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
@@ -269,17 +274,17 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 <section id="competences" class="band">
   <div class="wrap two">
     <div>
-      <h2>Compétences</h2>
+      <h2 data-t="s_h">Skills</h2>
       <div class="groups" id="groups"></div>
     </div>
     <div>
-      <h2>Langues</h2>
+      <h2 data-t="la_h">Languages</h2>
       <div class="lang">
-        <div><p>Ourdou <small>Langue maternelle</small></p><div class="meter"><b style="width:100%"></b></div></div>
-        <div><p>Anglais <small>Bilingue</small></p><div class="meter"><b style="width:95%"></b></div></div>
-        <div><p>Français <small>B1, utilisé au quotidien</small></p><div class="meter"><b style="width:55%"></b></div></div>
+        <div><p><span data-t="ur">Urdu</span> <small data-t="ur_l">Native</small></p><div class="meter"><b style="width:100%"></b></div></div>
+        <div><p><span data-t="en">English</span> <small data-t="en_l">Fluent</small></p><div class="meter"><b style="width:95%"></b></div></div>
+        <div><p><span data-t="fr">French</span> <small data-t="fr_l">B1, used daily at work</small></p><div class="meter"><b style="width:55%"></b></div></div>
       </div>
-      <div class="cert"><b>Claude 101 · Anthropic Academy</b><span>Certification obtenue en décembre 2026</span></div>
+      <div class="cert"><b>Claude 101 · Anthropic Academy</b><span data-t="cert">Certification earned in December 2026</span></div>
     </div>
   </div>
 </section>
@@ -294,102 +299,140 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--mute);font-size:
 </style>
 <section id="contact" class="band">
   <div class="wrap">
-    <h2>Travaillons ensemble</h2>
-    <p class="lead">Un projet, une question ou une opportunité ? Écrivez-moi, je réponds rapidement.</p>
-    <div class="mail"><span id="addr">ra156816@gmail.com</span><button class="btn" id="copy" type="button">Copier</button></div>
+    <h2 data-t="c_h">Let's work together</h2>
+    <p class="lead" data-t="c_l">A project, a question or an opportunity? Write to me, I reply quickly.</p>
+    <div class="mail"><span>ra156816@gmail.com</span><button class="btn" id="copy" type="button" data-t="copy">Copy</button></div>
     <div class="cta c">
-      <a class="btn main" href="mailto:ra156816@gmail.com">Envoyer un e-mail</a>
+      <a class="btn main" href="mailto:ra156816@gmail.com" data-t="send">Send an email</a>
       <a class="btn" href="https://www.linkedin.com/in/khan-adnan-ali" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Adnanali0742" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
-<footer>© Adnan Ali Khan · Ingénieur logiciel Full Stack · Paris</footer>
+<footer>© Adnan Ali Khan · <span data-t="foot">Full Stack Software Engineer</span> · Paris</footer>
 
 <script>
 {
-const svg=(d)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const T={
+ n1:['Expertise','Expertise'],n2:['AI','IA'],n3:['Projects','Projets'],n4:['Journey','Parcours'],n5:['Contact','Contact'],ncta:['Contact me','Me contacter'],
+ hello:["Hi, I'm",'Bonjour, je suis'],
+ intro:["5+ years of experience at the Conseil d'État, France's supreme administrative court. I design and evolve production platforms, from backend to search engine, and I code every day paired with AI.","Plus de 5 ans d'expérience au Conseil d'État. Je conçois et fais évoluer des plateformes en production, du backend au moteur de recherche, et je code au quotidien en binôme avec l'IA."],
+ cta1:['See my projects','Voir mes projets'],ai:['AI','IA'],wtitle:['search engine','moteur de recherche'],
+ c1:['Relevance','Pertinence'],c2:['Date','Date'],c3:['Court','Juridiction'],c4:['Subject','Matière'],
+ r1:['<em>High relevance</em> · full text','<em>Pertinence élevée</em> · texte intégral'],
+ r2:['<em>Exact match</em> · metadata','<em>Correspondance exacte</em> · métadonnées'],
+ r3:['<em>Suggestion</em> · semantic search','<em>Suggestion</em> · recherche sémantique'],
+ note:['Illustration of the kind of search engine I build.','Illustration du type de moteur de recherche que je développe.'],
+ e_h:['What I do','Ce que je fais'],e_l:['Four areas I cover from design to production.',"Quatre domaines où j'interviens de la conception à la mise en production."],
+ i_h:['I code paired with AI',"Je code en binôme avec l'IA"],
+ i_l:['I use Claude Code every day, in a structured way. I stay in control of design and code; AI helps me ship faster and with more rigor.',"J'utilise Claude Code au quotidien, de façon structurée. Je garde la maîtrise de la conception et du code ; l'IA m'aide à livrer plus vite et avec plus de rigueur."],
+ p1:['<b>Specialized agents</b> in the CI pipeline that generate and run tests.','<b>Agents spécialisés</b> intégrés à la CI pour générer et exécuter les tests.'],
+ p2:["<b>Skills</b>: reusable workflows for the project's repetitive tasks.",'<b>Skills</b> : des workflows réutilisables pour les tâches répétitives du projet.'],
+ p3:["<b>Hooks</b>: automatic checks that enforce the project's conventions.",'<b>Hooks</b> : des contrôles automatiques qui font respecter les conventions.'],
+ p4:['<b>Security and confidentiality</b>: every change is reviewed and approved, and sensitive data stays protected.','<b>Sécurité et confidentialité</b> : chaque modification est relue et validée, et les données sensibles restent protégées.'],
+ pr_h:['Projects','Projets'],pr_l:["Platforms built within the Conseil d'État team.","Des plateformes réalisées au sein de l'équipe du Conseil d'État."],
+ b_k:['Flagship project · public','Projet phare · public'],
+ b_h:['Open Data search engine for French administrative justice','Moteur de recherche Open Data de la justice administrative'],
+ b_p:['Public search engine for the decisions of French administrative courts, designed and built within the team, from the first version during my internship to the production platform.',"Moteur de recherche public des décisions de la justice administrative, conçu et développé au sein de l'équipe, de la première version réalisée pendant mon stage jusqu'à la plateforme en production."],
+ b_a:['View the live site','Voir le site en ligne'],a1:['React / Next.js interface','Interface React / Next.js'],a1s:['users','utilisateurs'],a2:['REST API','API REST'],a3s:['indexing and search','indexation et recherche'],
+ t_h:['Journey','Parcours'],lg1:['Experience','Expérience'],lg2:['Education','Formation'],
+ s_h:['Skills','Compétences'],la_h:['Languages','Langues'],
+ ur:['Urdu','Ourdou'],ur_l:['Native','Langue maternelle'],en:['English','Anglais'],en_l:['Fluent','Bilingue'],fr:['French','Français'],fr_l:['B1, used daily at work','B1, utilisé au quotidien'],
+ cert:['Certification earned in December 2026','Certification obtenue en décembre 2026'],
+ c_h:["Let's work together",'Travaillons ensemble'],c_l:['A project, a question or an opportunity? Write to me, I reply quickly.','Un projet, une question ou une opportunité ? Écrivez-moi, je réponds rapidement.'],
+ copy:['Copy','Copier'],copied:['Copied ✓','Copié ✓'],send:['Send an email','Envoyer un e-mail'],foot:['Full Stack Software Engineer','Ingénieur logiciel Full Stack']
+};
+const svg=d=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const tags=a=>'<div class="tags">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';
 const skills=[
- {i:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>',t:'Backend',p:'API sécurisées et performantes, microservices et traitements asynchrones.',g:['Java','Spring Boot','Python','Flask','FastAPI','Celery']},
- {i:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',t:'Recherche & données',p:'Moteurs de recherche, indexation et flux de données à grande échelle.',g:['Elasticsearch','Talend','PostgreSQL','MongoDB']},
- {i:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/>',t:'IA & LLM',p:'Intégration de LLM : résumé, transcription, anonymisation et recherche.',g:['Claude Code','Claude API','Hugging Face','Speech-to-Text']},
- {i:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',t:'Frontend',p:'Interfaces accessibles et responsives pour le public et les équipes internes.',g:['React','Next.js','TypeScript','Angular']}
+ ['<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>',['Backend','Backend'],['Secure, high-performance APIs, microservices and asynchronous processing.','API sécurisées et performantes, microservices et traitements asynchrones.'],['Java','Spring Boot','Python','Flask','FastAPI','Celery']],
+ ['<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',['Search & data','Recherche & données'],['Search engines, indexing and large-scale data pipelines.','Moteurs de recherche, indexation et flux de données à grande échelle.'],['Elasticsearch','Talend','PostgreSQL','MongoDB']],
+ ['<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/>',['AI & LLM','IA & LLM'],['LLM integration: summarization, transcription, anonymization and search.','Intégration de LLM : résumé, transcription, anonymisation et recherche.'],['Claude Code','Claude API','Hugging Face','Speech-to-Text']],
+ ['<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',['Frontend','Frontend'],['Accessible, responsive interfaces for the public and internal teams.','Interfaces accessibles et responsives pour le public et les équipes internes.'],['React','Next.js','TypeScript','Angular']]
 ];
-document.getElementById('skills').innerHTML=skills.map(s=>`<article class="card"><div class="ico">${svg(s.i)}</div><h3>${s.t}</h3><p>${s.p}</p><div class="tags">${s.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
-
 const steps=[
- ['Spécification','J\'écris et valide la spec avant toute ligne de code.',1],
- ['Plan','Découpage en étapes claires avec Claude Code.',0],
- ['Implémentation','Je code en binôme avec l\'IA, en gardant la main sur la conception.',1],
- ['Tests','Des agents génèrent et exécutent les tests dans la CI.',0],
- ['Revue & sécurité','Je relis et valide chaque modification ; les hooks vérifient les conventions.',1]
+ [['Specification','Spécification'],['I write and validate the spec before any line of code.',"J'écris et valide la spec avant toute ligne de code."],1],
+ [['Plan','Plan'],['Breaking the work into clear steps with Claude Code.','Découpage en étapes claires avec Claude Code.'],0],
+ [['Implementation','Implémentation'],['I code paired with AI, staying in charge of the design.',"Je code en binôme avec l'IA, en gardant la main sur la conception."],1],
+ [['Tests','Tests'],['Agents generate and run the tests in the CI pipeline.','Des agents génèrent et exécutent les tests dans la CI.'],0],
+ [['Review & security','Revue & sécurité'],['I review and approve every change; hooks check the conventions.','Je relis et valide chaque modification ; les hooks vérifient les conventions.'],1]
 ];
-document.getElementById('flow').innerHTML=steps.map((s,k)=>`<div class="step${s[2]?' me':''}"><span class="dot">${k+1}</span><div><h3>${s[0]}<span class="who">${s[2]?'Moi':'Avec l\'IA'}</span></h3><p>${s[1]}</p></div></div>`).join('');
-
+const who=[['With AI',"Avec l'IA"],['Me','Moi']];
 const more=[
- ['Plateforme d\'anonymisation','Plateforme Python d\'anonymisation et de pseudonymisation de documents à grande échelle, avec des pipelines asynchrones.',['Python','Flask','Celery','IA']],
- ['Nouvelle fonctionnalité pour l\'application de la CNDA','Recherche de documents juridiques pour les avocats, avec regroupement automatique des documents en archives ZIP ; tests, déploiement et support.',['Java / Spring Boot','Angular']],
- ['IA appliquée aux décisions','Intégration de modèles Hugging Face et de LLM pour améliorer la recherche, résumer les décisions et transcrire l\'audio.',['Hugging Face','LLM','Speech-to-Text']],
- ['Gestion des permanences','Application interne pour organiser et suivre les permanences des équipes.',['Full Stack']]
+ [['Anonymization platform',"Plateforme d'anonymisation"],['Python platform that anonymizes and pseudonymizes documents at scale, with asynchronous pipelines.',"Plateforme Python d'anonymisation et de pseudonymisation de documents à grande échelle, avec des pipelines asynchrones."],['Python','Flask','Celery','AI']],
+ [['New feature for the CNDA application',"Nouvelle fonctionnalité pour l'application de la CNDA"],['Legal document search for lawyers in the French National Court of Asylum application, with automatic grouping of documents into ZIP archives; testing, deployment and support.','Recherche de documents juridiques pour les avocats, avec regroupement automatique des documents en archives ZIP ; tests, déploiement et support.'],['Java / Spring Boot','Angular']],
+ [['AI applied to court decisions','IA appliquée aux décisions'],['Hugging Face models and LLMs to improve search, summarize decisions and transcribe audio.',"Intégration de modèles Hugging Face et de LLM pour améliorer la recherche, résumer les décisions et transcrire l'audio."],['Hugging Face','LLM','Speech-to-Text']],
+ [['Duty roster management','Gestion des permanences'],['Internal application to organize and track team duty schedules.','Application interne pour organiser et suivre les permanences des équipes.'],['Full Stack']]
 ];
-document.getElementById('proj').insertAdjacentHTML('beforeend',more.map(m=>`<article class="card"><span class="kind">Conseil d'État</span><h3>${m[0]}</h3><p>${m[1]}</p><div class="tags">${m[2].map(x=>`<span>${x}</span>`).join('')}</div></article>`).join(''));
-
 const tl=[
- ['mars 2022 – aujourd\'hui','Ingénieur logiciel Full Stack · Conseil d\'État','Plateformes en production, moteur de recherche, intégration de l\'IA, accompagnement de stagiaires et de développeurs juniors.',0],
- ['sept. 2021 – févr. 2022','Stagiaire développeur Full Stack · Conseil d\'État','Première version du moteur de recherche Open Data et de son pipeline backend.',0],
- ['2020 – 2022','Master of Computer Science, ingénierie logicielle · EPITA','Le Kremlin-Bicêtre',1],
- ['2018 – 2020','Formation en développement web · Jianzhu University','Chine',1],
- ['juin 2017 – août 2020','Développeur Full Stack · Freelancer.com','Projets web en freelance, à distance depuis Lahore.',0],
- ['2014 – 2018','Bachelor en ingénierie logicielle · The University of Lahore','Pakistan',1]
+ [['Mar 2022 – present',"mars 2022 – aujourd'hui"],["Full Stack Software Engineer · Conseil d'État","Ingénieur logiciel Full Stack · Conseil d'État"],['Production platforms, search engine, AI integration, supporting interns and junior developers.',"Plateformes en production, moteur de recherche, intégration de l'IA, accompagnement de stagiaires et de développeurs juniors."],0],
+ [['Sep 2021 – Feb 2022','sept. 2021 – févr. 2022'],["Full Stack Developer Intern · Conseil d'État","Stagiaire développeur Full Stack · Conseil d'État"],['First version of the Open Data search engine and its backend pipeline.','Première version du moteur de recherche Open Data et de son pipeline backend.'],0],
+ [['2020 – 2022','2020 – 2022'],['Master of Computer Science, Software Engineering · EPITA','Master of Computer Science, ingénierie logicielle · EPITA'],['Le Kremlin-Bicêtre, France','Le Kremlin-Bicêtre'],1],
+ [['2018 – 2020','2018 – 2020'],['Web Development Program · Jianzhu University','Formation en développement web · Jianzhu University'],['China','Chine'],1],
+ [['Jun 2017 – Aug 2020','juin 2017 – août 2020'],['Full Stack Developer · Freelancer.com','Développeur Full Stack · Freelancer.com'],['Freelance web projects, working remotely from Lahore.','Projets web en freelance, à distance depuis Lahore.'],0],
+ [['2014 – 2018','2014 – 2018'],['Bachelor of Software Engineering · The University of Lahore','Bachelor en ingénierie logicielle · The University of Lahore'],['Pakistan','Pakistan'],1]
 ];
-document.getElementById('tl').innerHTML=tl.map(t=>`<div class="it${t[3]?' edu':''}"><i></i><div class="box"><span class="when">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('');
-
 const groups=[
- ['Langages',['Java','Python','TypeScript','JavaScript','SQL']],
- ['Backend',['Spring Boot','Spring Batch','Hibernate','Flask','FastAPI','Celery','Node.js / Express','API REST','Microservices']],
- ['Recherche & données',['Elasticsearch','Kibana','Logstash','Talend','PostgreSQL','MariaDB','MongoDB']],
- ['IA',['Claude Code','Agents IA','Skills & hooks','Claude API','Hugging Face','LLM']],
- ['Frontend',['React','Next.js','Angular']],
- ['DevOps & méthodes',['Docker','GitLab CI/CD','Linux','Agile','Jira','UML']]
+ [['Languages','Langages'],['Java','Python','TypeScript','JavaScript','SQL']],
+ [['Backend','Backend'],['Spring Boot','Spring Batch','Hibernate','Flask','FastAPI','Celery','Node.js / Express','REST API','Microservices']],
+ [['Search & data','Recherche & données'],['Elasticsearch','Kibana','Logstash','Talend','PostgreSQL','MariaDB','MongoDB']],
+ [['AI','IA'],['Claude Code','AI agents','Skills & hooks','Claude API','Hugging Face','LLM']],
+ [['Frontend','Frontend'],['React','Next.js','Angular']],
+ [['DevOps & methods','DevOps & méthodes'],['Docker','GitLab CI/CD','Linux','Agile','Jira','UML']]
 ];
-document.getElementById('groups').innerHTML=groups.map(g=>`<div><h3>${g[0]}</h3><div class="pills">${g[1].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const roles=[['Full Stack Software Engineer','Java & Python backend','Elasticsearch search engines','AI-augmented development'],['Ingénieur logiciel Full Stack','Backend Java & Python','Moteurs de recherche Elasticsearch',"Développement augmenté par l'IA"]];
+const queries=[['court decisions','building permits','public service','environment'],['décisions de justice','permis de construire','fonction publique','environnement']];
+
+let L=0;
+const render=()=>{
+ document.documentElement.lang=L?'fr':'en';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v)e.innerHTML=v[L]});
+ document.getElementById('skills').innerHTML=skills.map(s=>'<article class="card"><div class="ico">'+svg(s[0])+'</div><h3>'+s[1][L]+'</h3><p>'+s[2][L]+'</p>'+tags(s[3])+'</article>').join('');
+ document.getElementById('flow').innerHTML=steps.map((s,k)=>'<div class="step'+(s[2]?' me':'')+'"><span class="dot">'+(k+1)+'</span><div><h3>'+s[0][L]+'<span class="who">'+who[s[2]][L]+'</span></h3><p>'+s[1][L]+'</p></div></div>').join('');
+ document.getElementById('more').innerHTML=more.map(m=>'<article class="card"><span class="kind">Conseil d&#39;État</span><h3>'+m[0][L]+'</h3><p>'+m[1][L]+'</p>'+tags(m[2])+'</article>').join('');
+ document.getElementById('tl').innerHTML=tl.map(t=>'<div class="it'+(t[3]?' edu':'')+'"><i></i><div class="box"><span class="when">'+t[0][L]+'</span><h3>'+t[1][L]+'</h3><p>'+t[2][L]+'</p></div></div>').join('');
+ document.getElementById('groups').innerHTML=groups.map(g=>'<div><h3>'+g[0][L]+'</h3><div class="pills">'+g[1].map(x=>'<span>'+x+'</span>').join('')+'</div></div>').join('');
+ document.getElementById('l-en').setAttribute('aria-pressed',L?'false':'true');
+ document.getElementById('l-fr').setAttribute('aria-pressed',L?'true':'false');
+ stepEls=[...document.querySelectorAll('.step')];
+};
+let stepEls=[];
+const setLang=l=>{L=l;try{localStorage.setItem('lang',l?'fr':'en')}catch(e){}render();if(reduce){typeEl.textContent=roles[L][0];qEl.textContent=queries[L][0]}};
+document.getElementById('l-en').addEventListener('click',()=>setLang(0));
+document.getElementById('l-fr').addEventListener('click',()=>setLang(1));
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typeEl=document.getElementById('type'),qEl=document.getElementById('query');
+try{if(localStorage.getItem('lang')==='fr')L=1}catch(e){}
+render();
+typeEl.textContent=roles[L][0];qEl.textContent=queries[L][0];
 
-/* card spotlight */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 
-/* scroll progress + active link */
 const bar=document.getElementById('bar');
 const navLinks=[...document.querySelectorAll('.links a')];
-const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';let cur='';for(const a of navLinks){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<120)cur=a}navLinks.forEach(a=>a.classList.toggle('on',a===cur))};
+const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';let cur=null;for(const a of navLinks){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<120)cur=a}navLinks.forEach(a=>a.classList.toggle('on',a===cur))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* copy email */
 const copyBtn=document.getElementById('copy');
-copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ra156816@gmail.com');copyBtn.textContent='Copié ✓'}catch(e){copyBtn.textContent='Sélectionnez l\'adresse'}setTimeout(()=>copyBtn.textContent='Copier',2200)});
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ra156816@gmail.com');copyBtn.textContent=T.copied[L]}catch(e){copyBtn.textContent='ra156816@gmail.com'}setTimeout(()=>{copyBtn.textContent=T.copy[L]},2200)});
 
-/* typing effects */
-const typeEl=document.getElementById('type'),qEl=document.getElementById('query');
-const roles=['Ingénieur logiciel Full Stack','Backend Java & Python','Moteurs de recherche Elasticsearch','Développement augmenté par l\'IA'];
-const queries=['décisions de justice','urbanisme permis de construire','fonction publique','environnement'];
-function cycle(el,list,speed,hold){let i=0,j=list[0].length,del=true;const tick=()=>{const w=list[i];if(del){j--;if(j<=0){del=false;i=(i+1)%list.length}}else{j++;if(j>=list[i].length){del=true;el.textContent=list[i];return setTimeout(tick,hold)}}el.textContent=list[i].slice(0,Math.max(j,0));setTimeout(tick,del?speed/2:speed)};setTimeout(tick,hold)}
-if(!reduce){cycle(typeEl,roles,70,2200);cycle(qEl,queries,80,2600)}
+const cycle=(el,src,speed,hold)=>{let i=0,j=src()[0].length,del=true;const tick=()=>{const list=src();if(i>=list.length)i=0;if(del){j--;if(j<=0){del=false;i=(i+1)%list.length}}else{j++;if(j>=list[i].length){del=true;el.textContent=list[i];return setTimeout(tick,hold)}}el.textContent=list[i].slice(0,Math.max(j,0));setTimeout(tick,del?speed/2:speed)};setTimeout(tick,hold)};
+if(!reduce){cycle(typeEl,()=>roles[L],70,2200);cycle(qEl,()=>queries[L],80,2600)}
 
-/* step highlight loop */
-const stepEls=[...document.querySelectorAll('.step')];let si=0;
+let si=0;
 if(!reduce)setInterval(()=>{stepEls.forEach((s,k)=>s.classList.toggle('on',k===si));si=(si+1)%stepEls.length},1600);
 
-/* hero network canvas */
 const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W=0,H=0,pts=[],mouse={x:-999,y:-999},color='94,200,242';
 const sizeNet=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(90,W*H/14000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));const c=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim();const m=c.match(/^#(..)(..)(..)$/);if(m)color=[m[1],m[2],m[3]].map(h=>parseInt(h,16)).join(',')};
 const netRO=new ResizeObserver(sizeNet);netRO.observe(cv);
-document.getElementById('top').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
-document.getElementById('top').addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+const hero=document.getElementById('top');
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
 const draw=()=>{ctx.clearRect(0,0,W,H);for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
- for(let a=0;a<pts.length;a++){const p=pts[a];for(let b=a+1;b<pts.length;b++){const q=pts[b],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){ctx.strokeStyle=`rgba(${color},${(1-d/130)*.28})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
-  const md=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(md<170){ctx.strokeStyle=`rgba(${color},${(1-md/170)*.6})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
-  ctx.fillStyle=`rgba(${color},.75)`;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill()}
+ for(let a=0;a<pts.length;a++){const p=pts[a];for(let b=a+1;b<pts.length;b++){const q=pts[b],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){ctx.strokeStyle='rgba('+color+','+((1-d/130)*.28)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+  const md=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(md<170){ctx.strokeStyle='rgba('+color+','+((1-md/170)*.6)+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+  ctx.fillStyle='rgba('+color+',.75)';ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill()}
  if(!reduce)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
 }
