@@ -275,6 +275,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
 .cert small{display:block;color:var(--mute);font-size:13px;margin:2px 0 6px}
 .cert span[data-t^="c"]{color:var(--mute);font-size:14px}
 .cert small span{font-size:13px}
+.cert-a{display:block;width:fit-content;margin-top:8px;font-size:14px;font-weight:600;color:var(--sky);text-decoration:none}
+.cert-a:hover{text-decoration:underline}
 </style>
 <section id="competences" class="band">
   <div class="wrap two">
@@ -290,8 +292,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
         <div><p><span data-t="fr">French</span> <small data-t="fr_l">B1, used daily at work</small></p><div class="meter"><b style="width:55%"></b></div></div>
       </div>
       <h3 class="cert-h" data-t="cert_h">Certifications</h3>
-      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude 101</b><small>Anthropic Academy · <span data-t="cert">December 2026</span></small><span data-t="c1">Working with Claude: prompting, projects, artifacts and skills.</span></div></div>
-      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude Code in Action</b><small>Anthropic Academy · <span data-t="cert2">December 2026</span></small><span data-t="c2">AI-assisted development with Claude Code: project context, custom commands, hooks, MCP servers and GitHub integration.</span></div></div>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude 101</b><small>Anthropic Academy · <span data-t="cert">December 2026</span></small><span data-t="c1">Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.</span><a class="cert-a" href="https://academy.claude.com/verify/df0c1778005f0f3dc9e180cb10158e0a" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude Code in Action</b><small>Anthropic Academy · <span data-t="cert2">December 2026</span></small><span data-t="c2">Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.</span><a class="cert-a" href="https://academy.claude.com/verify/582d9a6b702b26e61993508f158259fd" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
     </div>
   </div>
 </section>
@@ -346,8 +348,9 @@ const T={
  s_h:['Skills','Compétences'],la_h:['Languages','Langues'],
  ur:['Urdu','Ourdou'],ur_l:['Native','Langue maternelle'],en:['English','Anglais'],en_l:['Fluent','Bilingue'],fr:['French','Français'],fr_l:['B1, used daily at work','B1, utilisé au quotidien'],
  cert_h:['Certifications','Certifications'],cert:['December 2026','Décembre 2026'],cert2:['December 2026','Décembre 2026'],
- c1:['Working with Claude: prompting, projects, artifacts and skills.','Travailler avec Claude : prompts, projets, artefacts et skills.'],
- c2:['AI-assisted development with Claude Code: project context, custom commands, hooks, MCP servers and GitHub integration.','Développement assisté par IA avec Claude Code : contexte du projet, commandes personnalisées, hooks, serveurs MCP et intégration GitHub.'],
+ c1:['Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.','Prompts efficaces, AI Fluency, Projets, Artefacts, Skills, Connecteurs (MCP) et Claude Code.'],
+ c2:['Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.','Plan mode, CLAUDE.md, modes de permission, hooks, exécutions headless, revue de code avec GitHub Actions et plugins.'],
+ vc:['View certificate ↗','Voir le certificat ↗'],
  c_h:["Let's work together",'Travaillons ensemble'],c_l:['A project, a question or an opportunity? Write to me, I reply quickly.','Un projet, une question ou une opportunité ? Écrivez-moi, je réponds rapidement.'],
  copy:['Copy','Copier'],copied:['Copied ✓','Copié ✓'],send:['Send an email','Envoyer un e-mail'],foot:['Full Stack Software Engineer','Ingénieur logiciel Full Stack']
 };
