@@ -267,9 +267,14 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
 .lang p small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}
 .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sky),color-mix(in srgb,var(--sky) 60%,#fff))}
-.cert{margin-top:24px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.cert-h{margin:28px 0 12px;font:700 18px "Inter Tight",sans-serif;color:var(--ink)}
+.cert{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:transform .25s,border-color .25s}
+.cert:hover{transform:translateY(-2px);border-color:var(--sky)}
+.cert i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-style:normal;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--coral),var(--sky))}
 .cert b{display:block}
-.cert span{color:var(--mute);font-size:14px}
+.cert small{display:block;color:var(--mute);font-size:13px;margin:2px 0 6px}
+.cert span[data-t^="c"]{color:var(--mute);font-size:14px}
+.cert small span{font-size:13px}
 </style>
 <section id="competences" class="band">
   <div class="wrap two">
@@ -284,7 +289,9 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
         <div><p><span data-t="en">English</span> <small data-t="en_l">Fluent</small></p><div class="meter"><b style="width:95%"></b></div></div>
         <div><p><span data-t="fr">French</span> <small data-t="fr_l">B1, used daily at work</small></p><div class="meter"><b style="width:55%"></b></div></div>
       </div>
-      <div class="cert"><b>Claude 101 · Anthropic Academy</b><span data-t="cert">Certification earned in December 2026</span></div>
+      <h3 class="cert-h" data-t="cert_h">Certifications</h3>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude 101</b><small>Anthropic Academy · <span data-t="cert">December 2026</span></small><span data-t="c1">Working with Claude: prompting, projects, artifacts and skills.</span></div></div>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude Code in Action</b><small>Anthropic Academy · <span data-t="cert2">December 2026</span></small><span data-t="c2">AI-assisted development with Claude Code: project context, custom commands, hooks, MCP servers and GitHub integration.</span></div></div>
     </div>
   </div>
 </section>
@@ -338,7 +345,9 @@ const T={
  t_h:['Journey','Parcours'],lg1:['Experience','Expérience'],lg2:['Education','Formation'],
  s_h:['Skills','Compétences'],la_h:['Languages','Langues'],
  ur:['Urdu','Ourdou'],ur_l:['Native','Langue maternelle'],en:['English','Anglais'],en_l:['Fluent','Bilingue'],fr:['French','Français'],fr_l:['B1, used daily at work','B1, utilisé au quotidien'],
- cert:['Certification earned in December 2026','Certification obtenue en décembre 2026'],
+ cert_h:['Certifications','Certifications'],cert:['December 2026','Décembre 2026'],cert2:['December 2026','Décembre 2026'],
+ c1:['Working with Claude: prompting, projects, artifacts and skills.','Travailler avec Claude : prompts, projets, artefacts et skills.'],
+ c2:['AI-assisted development with Claude Code: project context, custom commands, hooks, MCP servers and GitHub integration.','Développement assisté par IA avec Claude Code : contexte du projet, commandes personnalisées, hooks, serveurs MCP et intégration GitHub.'],
  c_h:["Let's work together",'Travaillons ensemble'],c_l:['A project, a question or an opportunity? Write to me, I reply quickly.','Un projet, une question ou une opportunité ? Écrivez-moi, je réponds rapidement.'],
  copy:['Copy','Copier'],copied:['Copied ✓','Copié ✓'],send:['Send an email','Envoyer un e-mail'],foot:['Full Stack Software Engineer','Ingénieur logiciel Full Stack']
 };
