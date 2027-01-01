@@ -93,6 +93,13 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
 .note{font-size:13px;color:var(--mute);margin:10px 4px 0}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 34px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.stats strong{display:block;font:800 clamp(26px,3.2vw,34px)/1 "Inter Tight",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats strong::after{content:"";display:block;width:22px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--coral),var(--sky))}
+.stats small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <header id="top" class="band">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hero">
@@ -107,6 +114,12 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
         <a class="btn" href="https://github.com/Adnanali0742" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="meta"><span><b>Paris</b>, France</span><span><b>Java · Python</b> · React · Next.js</span><span><b>Elasticsearch</b> · <span data-t="ai">AI</span></span></div>
+      <div class="stats">
+        <div><strong><span class="cnt" data-n="5">5</span>+</strong><small data-t="st1">years of experience</small></div>
+        <div><strong><span class="cnt" data-n="1900">1,900</span>+</strong><small data-t="st2">contributions since 2019</small></div>
+        <div><strong><span class="cnt" data-n="200">200</span>+</strong><small data-t="st3">merge requests since 2022</small></div>
+        <div><strong><span class="cnt" data-n="100">100</span>+</strong><small data-t="st4">code review comments in 2026</small></div>
+      </div>
     </div>
     <div>
       <div class="win">
@@ -122,7 +135,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
             <div class="res"><b style="width:58%"></b><i class="s"></i><i class="x"></i><span data-t="r2"><em>Exact match</em> · metadata</span></div>
             <div class="res"><b style="width:64%"></b><i class="s"></i><i class="x"></i><span data-t="r3"><em>Suggestion</em> · semantic search</span></div>
           </div>
-          <div class="stack-row"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>REST API</span><span>React</span></div>
+          <div class="stack-row"><span>Elasticsearch</span><span>Node.js / Express</span><span>REST API</span><span>React / Next.js</span></div>
         </div>
       </div>
       <p class="note" data-t="note">Illustration of the kind of search engine I build.</p>
@@ -202,27 +215,96 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
 .arch div{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:15px}
 .arch div small{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 .arch .ar{justify-content:center;border:0;background:none;padding:0;color:var(--sky);height:12px}
+.shot{grid-column:1/-1;position:relative;margin:8px 0 0;perspective:1600px;min-width:0}
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--sky) 12%,transparent);transform:rotateX(7deg) scale(.97);transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.shot:hover .browser,.shot.in .browser{transform:none;box-shadow:0 50px 100px -40px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--sky) 30%,transparent)}
+.bbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{flex:1;margin-left:10px;padding:5px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar span b{color:var(--ink);font-weight:600}
+.slides{display:grid}
+.slides .sl{grid-area:1/1;display:block;width:100%;height:auto;opacity:0;transition:opacity .7s}
+.slides .sl.on{opacity:1}
+.slides .doc{aspect-ratio:1853/923;overflow:hidden;background:#fafaf8}
+.slides .doc img{display:block;width:100%;height:auto}
+.slides .doc.on img{animation:docscroll 6s ease-in-out forwards}
+@keyframes docscroll{0%,15%{transform:translateY(0)}75%,100%{transform:translateY(-50.24%)}}
+.c7{top:42%;left:-1%}.c8{top:22%;right:-1%}.c9{bottom:9%;right:4%}
+.shot.in .c9.on{transition-delay:4.3s}
+@media(max-width:800px){.shot.in .c9.on{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){.slides .doc.on img{animation:none}}
+.shot.in .call{opacity:0;transform:translateY(10px);pointer-events:none}
+.shot.in .call.on{opacity:1;transform:none}
+.c4{top:20%;left:-1%}.c5{top:52%;right:-1%}.c6{bottom:12%;left:8%}
+.stabs{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.stabs button{font:600 14px inherit;font-family:inherit;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;transition:all .25s}
+.stabs button.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.call{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--sky) 45%,var(--line));box-shadow:0 14px 30px -14px rgba(0,0,0,.5);font-size:14px;font-weight:600;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.call::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 25%,transparent)}
+.c1{top:14%;left:-1%}.c2{top:36%;right:-1%}.c3{bottom:14%;left:8%}
+.shot figcaption{margin-top:14px;text-align:center;color:var(--mute);font-size:13px}
+.allp{margin:-18px 0 30px}
+.peek{grid-column:1/-1;display:block;margin-top:4px;text-decoration:none;color:inherit}
+@media(max-width:800px){.peek{grid-template-columns:minmax(0,1fr)}}
+.pframe{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 60px -36px rgba(0,0,0,.55);transition:transform .4s,box-shadow .4s}
+.pframe img{display:block;width:100%;height:auto}
+.peek:hover .pframe{transform:translateY(-4px) scale(1.01);box-shadow:0 40px 70px -36px rgba(0,0,0,.6)}
+.pcta{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;align-items:center;padding:20px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sky) 40%,var(--line));background:color-mix(in srgb,var(--sky) 8%,var(--bg))}
+.pcta b{font:700 20px "Inter Tight",sans-serif;color:var(--ink)}
+.pcta small{color:var(--mute);font-size:14.5px}
+.pcta em{grid-column:2;grid-row:1/3;font-style:normal;font-size:30px;color:var(--sky);transition:transform .3s}
+.peek:hover .pcta em{transform:translateX(6px)}
+.feats{grid-column:1/-1;margin-top:26px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
+.fhead h4{margin:0;font:700 20px "Inter Tight",sans-serif;color:var(--ink)}
+.fhead small{color:var(--mute);font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -4px;scrollbar-width:thin}.feat{scroll-snap-align:start}}
+.feat{all:unset;box-sizing:border-box;cursor:zoom-in;display:flex;flex-direction:column;gap:6px;padding:10px 10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(16px)}
+.feats.in .feat{opacity:1;transform:none;transition:opacity .5s calc(var(--k)*70ms),transform .5s calc(var(--k)*70ms),border-color .3s,box-shadow .3s}
+.feats.in .feat:hover,.feat:focus-visible{transform:translateY(-4px);border-color:var(--sky);box-shadow:0 22px 40px -26px rgba(0,0,0,.55)}
+.feat:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.fimg{display:block;border-radius:10px;overflow:hidden;aspect-ratio:1200/760;margin-bottom:6px}
+.fimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feat:hover .fimg img{transform:scale(1.06)}
+.feat b{font-size:15.5px;color:var(--ink);padding:0 4px}
+.feat small{font-size:13.5px;line-height:1.45;color:var(--mute);padding:0 4px}
+.lbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:4vmin;background:rgba(5,12,25,.82);backdrop-filter:blur(6px);animation:lbin .25s}
+.lbox[hidden]{display:none}
+.lbox figure{margin:0;max-width:min(1200px,100%);text-align:center}
+.lbox img{display:block;max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lbox figcaption{margin-top:12px;color:#e8eef8;font-weight:600}
+.lbox button{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:28px;cursor:pointer}
+@keyframes lbin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.feat,.feats.in .feat{opacity:1;transform:none;transition:none}}
+@media(max-width:800px){.call:not(.on){display:none}.browser{transform:none}.bbar span{font-size:12px}.call{position:static;opacity:1;transform:none;margin-top:10px;width:auto;border-radius:12px;font-size:13.5px;padding:10px 12px}.call::before{flex:none}}
+@media(prefers-reduced-motion:reduce){.browser,.call{transition:none;transform:none}}
 </style>
 <section id="projets" class="band">
   <div class="wrap">
     <h2 data-t="pr_h">Projects</h2>
     <p class="lead" data-t="pr_l">Platforms built within the Conseil d'État team.</p>
+    <a class="btn allp" href="projects.html" data-t="allp">All projects and screenshots →</a>
     <div class="proj">
       <article class="card big">
         <div>
           <span class="kind" data-t="b_k">Flagship project · public</span>
           <h3 style="font-size:clamp(24px,3vw,32px)" data-t="b_h">Open Data search engine for French administrative justice</h3>
           <p data-t="b_p">Public search engine for the decisions of French administrative courts, designed and built within the team, from the first version during my internship to the production platform.</p>
-          <div class="tags"><span>Elasticsearch</span><span>Java / Spring Boot</span><span>Python</span><span>Node.js</span><span>REST API</span><span>React / Next.js</span></div>
+          <div class="tags"><span>React / Next.js</span><span>JavaScript</span><span>Node.js / Express</span><span>Elasticsearch</span><span>Kibana</span><span>Logstash</span><span>Unit testing</span></div>
           <a class="live" href="https://opendata.justice-administrative.fr/recherche" target="_blank" rel="noopener" data-t="b_a">View the live site</a>
         </div>
         <div class="arch">
           <div><span data-t="a1">React / Next.js interface</span> <small data-t="a1s">users</small></div>
           <div class="ar">↓</div>
-          <div><span data-t="a2">REST API</span> <small>Java · Python · Node.js</small></div>
+          <div><span data-t="a2">REST API</span> <small>Node.js · Express</small></div>
           <div class="ar">↓</div>
-          <div>Elasticsearch <small data-t="a3s">indexing and search</small></div>
+          <div>Elasticsearch · Kibana · Logstash <small data-t="a3s">indexing and search</small></div>
         </div>
+        <a class="peek" href="projects.html#opendata">
+          <span class="pcta"><b data-t="pk1">Full case study and screenshots</b><small data-t="pk2">Search, comparison, reader view and 8 key features</small><em>→</em></span>
+        </a>
       </article>
       <div id="more" style="display:contents"></div>
     </div>
@@ -292,8 +374,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);ma
         <div><p><span data-t="fr">French</span> <small data-t="fr_l">B1, used daily at work</small></p><div class="meter"><b style="width:55%"></b></div></div>
       </div>
       <h3 class="cert-h" data-t="cert_h">Certifications</h3>
-      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude 101</b><small>Anthropic Academy · <span data-t="cert">December 2026</span></small><span data-t="c1">Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.</span><a class="cert-a" href="https://academy.claude.com/verify/df0c1778005f0f3dc9e180cb10158e0a" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
-      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude Code in Action</b><small>Anthropic Academy · <span data-t="cert2">December 2026</span></small><span data-t="c2">Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.</span><a class="cert-a" href="https://academy.claude.com/verify/582d9a6b702b26e61993508f158259fd" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude 101</b><small>Anthropic Academy · <span data-t="cert">December 2026</span></small><span data-t="cd1">Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.</span><a class="cert-a" href="https://academy.claude.com/verify/df0c1778005f0f3dc9e180cb10158e0a" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
+      <div class="cert"><i aria-hidden="true">✦</i><div><b>Claude Code in Action</b><small>Anthropic Academy · <span data-t="cert2">December 2026</span></small><span data-t="cd2">Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.</span><a class="cert-a" href="https://academy.claude.com/verify/582d9a6b702b26e61993508f158259fd" target="_blank" rel="noopener" data-t="vc">View certificate ↗</a></div></div>
     </div>
   </div>
 </section>
@@ -343,13 +425,14 @@ const T={
  b_k:['Flagship project · public','Projet phare · public'],
  b_h:['Open Data search engine for French administrative justice','Moteur de recherche Open Data de la justice administrative'],
  b_p:['Public search engine for the decisions of French administrative courts, designed and built within the team, from the first version during my internship to the production platform.',"Moteur de recherche public des décisions de la justice administrative, conçu et développé au sein de l'équipe, de la première version réalisée pendant mon stage jusqu'à la plateforme en production."],
- b_a:['View the live site','Voir le site en ligne'],a1:['React / Next.js interface','Interface React / Next.js'],a1s:['users','utilisateurs'],a2:['REST API','API REST'],a3s:['indexing and search','indexation et recherche'],
+ b_a:['View the live site','Voir le site en ligne'],pk1:['Full case study and screenshots','Étude de cas complète et captures'],pk2:['Search, comparison, reader view and 8 key features','Recherche, comparaison, lecture et 8 fonctionnalités clés'],allp:['All projects and screenshots →','Tous les projets et captures →'],a1:['React / Next.js interface','Interface React / Next.js'],a1s:['users','utilisateurs'],a2:['REST API','API REST'],a3s:['indexing and search','indexation et recherche'],
  t_h:['Journey','Parcours'],lg1:['Experience','Expérience'],lg2:['Education','Formation'],
  s_h:['Skills','Compétences'],la_h:['Languages','Langues'],
  ur:['Urdu','Ourdou'],ur_l:['Native','Langue maternelle'],en:['English','Anglais'],en_l:['Fluent','Bilingue'],fr:['French','Français'],fr_l:['B1, used daily at work','B1, utilisé au quotidien'],
+ st1:['years of experience',"ans d'expérience"],st2:['contributions since 2019','contributions depuis 2019'],st3:['merge requests since 2022','merge requests depuis 2022'],st4:['code review comments in 2026','commentaires de revue de code en 2026'],
  cert_h:['Certifications','Certifications'],cert:['December 2026','Décembre 2026'],cert2:['December 2026','Décembre 2026'],
- c1:['Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.','Prompts efficaces, AI Fluency, Projets, Artefacts, Skills, Connecteurs (MCP) et Claude Code.'],
- c2:['Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.','Plan mode, CLAUDE.md, modes de permission, hooks, exécutions headless, revue de code avec GitHub Actions et plugins.'],
+ cd1:['Effective prompting, AI Fluency, Projects, Artifacts, Skills, Connectors (MCP) and Claude Code.','Prompts efficaces, AI Fluency, Projets, Artefacts, Skills, Connecteurs (MCP) et Claude Code.'],
+ cd2:['Plan mode, CLAUDE.md, permission modes, hooks, headless runs, GitHub Actions code review and plugins.','Plan mode, CLAUDE.md, modes de permission, hooks, exécutions headless, revue de code avec GitHub Actions et plugins.'],
  vc:['View certificate ↗','Voir le certificat ↗'],
  c_h:["Let's work together",'Travaillons ensemble'],c_l:['A project, a question or an opportunity? Write to me, I reply quickly.','Un projet, une question ou une opportunité ? Écrivez-moi, je réponds rapidement.'],
  copy:['Copy','Copier'],copied:['Copied ✓','Copié ✓'],send:['Send an email','Envoyer un e-mail'],foot:['Full Stack Software Engineer','Ingénieur logiciel Full Stack']
@@ -371,10 +454,10 @@ const steps=[
 ];
 const who=[['With AI',"Avec l'IA"],['Me','Moi']];
 const more=[
- [['Anonymization platform',"Plateforme d'anonymisation"],['Python platform that anonymizes and pseudonymizes documents at scale, with asynchronous pipelines.',"Plateforme Python d'anonymisation et de pseudonymisation de documents à grande échelle, avec des pipelines asynchrones."],['Python','Flask','Celery','AI']],
- [['New feature for the CNDA application',"Nouvelle fonctionnalité pour l'application de la CNDA"],['Legal document search for lawyers in the French National Court of Asylum application, with automatic grouping of documents into ZIP archives; testing, deployment and support.','Recherche de documents juridiques pour les avocats, avec regroupement automatique des documents en archives ZIP ; tests, déploiement et support.'],['Java / Spring Boot','Angular']],
- [['AI applied to court decisions','IA appliquée aux décisions'],['Hugging Face models and LLMs to improve search, summarize decisions and transcribe audio.',"Intégration de modèles Hugging Face et de LLM pour améliorer la recherche, résumer les décisions et transcrire l'audio."],['Hugging Face','LLM','Speech-to-Text']],
- [['Duty roster management','Gestion des permanences'],['Internal application to organize and track team duty schedules.','Application interne pour organiser et suivre les permanences des équipes.'],['Full Stack']]
+ [['Anonymization platform',"Plateforme d'anonymisation"],['AI platform that anonymizes French court decisions: a custom-trained NER model detects names, then alias and fuzzy matching (Levenshtein) catch every variant. Next.js interface, FastAPI API, Celery workers with Redis for asynchronous jobs, MariaDB and S3 storage; Word documents handled with python-docx.',"Plateforme d'IA qui anonymise les décisions de justice : un modèle NER entraîné sur mesure détecte les noms, puis alias et fuzzy matching (Levenshtein) retrouvent chaque variante. Interface Next.js, API FastAPI, workers Celery avec Redis pour les traitements asynchrones, stockage MariaDB et S3 ; documents Word traités avec python-docx."],['Python','Flair NER','PyTorch · GPU','FastAPI','Next.js','Celery · Redis','MariaDB','S3','python-docx','Levenshtein','SSO','Unit testing']],
+ [['New feature for the CNDA application',"Nouvelle fonctionnalité pour l'application de la CNDA"],['Legal document search for lawyers in the French National Court of Asylum application, with automatic grouping of documents into ZIP archives; testing, deployment and support.','Recherche de documents juridiques pour les avocats, avec regroupement automatique des documents en archives ZIP ; tests, déploiement et support.'],['Java / Spring Boot','Angular','MariaDB','SSO','Unit testing']],
+ [['AI applied to court decisions','IA appliquée aux décisions'],['Hugging Face models and LLMs to improve search, summarize decisions and transcribe audio.',"Intégration de modèles Hugging Face et de LLM pour améliorer la recherche, résumer les décisions et transcrire l'audio."],['Hugging Face','LLM','Speech-to-Text','Unit testing']],
+ [['Duty roster management','Gestion des permanences'],['Internal application to organize and track team duty schedules.','Application interne pour organiser et suivre les permanences des équipes.'],['Full Stack','SSO','Unit testing']]
 ];
 const tl=[
  [['Mar 2022 – present',"mars 2022 – aujourd'hui"],["Full Stack Software Engineer · Conseil d'État","Ingénieur logiciel Full Stack · Conseil d'État"],['Production platforms, search engine, AI integration, supporting interns and junior developers.',"Plateformes en production, moteur de recherche, intégration de l'IA, accompagnement de stagiaires et de développeurs juniors."],0],
@@ -387,10 +470,10 @@ const tl=[
 const groups=[
  [['Languages','Langages'],['Java','Python','TypeScript','JavaScript','SQL']],
  [['Backend','Backend'],['Spring Boot','Spring Batch','Hibernate','Flask','FastAPI','Celery','Node.js / Express','REST API','Microservices']],
- [['Search & data','Recherche & données'],['Elasticsearch','Kibana','Logstash','Talend','PostgreSQL','MariaDB','MongoDB']],
- [['AI','IA'],['Claude Code','AI agents','Skills & hooks','Claude API','Hugging Face','LLM']],
+ [['Search & data','Recherche & données'],['Elasticsearch','Kibana','Logstash','Talend','PostgreSQL','MariaDB','MongoDB','Redis','S3']],
+ [['AI','IA'],['Claude Code','AI agents','Skills & hooks','Claude API','PyTorch','Flair NER','Hugging Face','LLM']],
  [['Frontend','Frontend'],['React','Next.js','Angular']],
- [['DevOps & methods','DevOps & méthodes'],['Docker','GitLab CI/CD','Linux','Agile','Jira','UML']]
+ [['DevOps & methods','DevOps & méthodes'],['Docker','GitLab CI/CD','Linux','Agile','Jira','UML','Unit testing','SSO']]
 ];
 const roles=[['Full Stack Software Engineer','Java & Python backend','Elasticsearch search engines','AI-augmented development'],['Ingénieur logiciel Full Stack','Backend Java & Python','Moteurs de recherche Elasticsearch',"Développement augmenté par l'IA"]];
 const queries=[['court decisions','building permits','public service','environment'],['décisions de justice','permis de construire','fonction publique','environnement']];
@@ -448,6 +531,12 @@ const draw=()=>{ctx.clearRect(0,0,W,H);for(const p of pts){if(!reduce){p.x+=p.vx
  if(!reduce)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
 }
+</script>
+<script>
+(()=>{const els=document.querySelectorAll('.stats .cnt');const fmt=v=>v.toLocaleString(document.documentElement.lang==='fr'?'fr-FR':'en-US');const refmt=()=>setTimeout(()=>els.forEach(el=>{el.textContent=fmt(+el.dataset.n)}),50);['l-en','l-fr'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',refmt)});if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(el=>{const n=+el.dataset.n,t0=performance.now(),d=1400;el.textContent='0';
+const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(f)};
+setTimeout(()=>requestAnimationFrame(f),400)})})();
 </script>
 </body>
 </html>
